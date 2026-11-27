@@ -535,6 +535,8 @@ html.lenis,html.lenis body{height:auto}
 @keyframes aura2{from{transform:translate(0,0) scale(1.06)}to{transform:translate(-12vw,8vh) scale(1.26)}}
 @keyframes aura3{from{transform:translate(0,0) scale(1)}to{transform:translate(9vw,-10vh) scale(1.22)}}
 @media (prefers-reduced-motion: reduce){.hero-aura i{animation:none}}
+#como-trabajamos{position:relative}
+#como-trabajamos::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1100px,86%);height:1px;background:linear-gradient(90deg,transparent,rgba(159,176,230,.22),transparent)}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -591,7 +593,7 @@ html.lenis,html.lenis body{height:auto}
   <div class="hero-content">
    <span class="eyebrow fade" data-en="Two perspectives · One direction">Dos miradas · Una misma dirección</span>
    <h1 class="hero-title fade f2" data-en="We bring &lt;span class='hi'&gt;direction to the communication&lt;/span&gt; of growing organizations.">Sumamos <span class="hi">dirección a la comunicación</span> de organizaciones que están creciendo.</h1>
-   <p class="hero-sub fade f3" data-en="As an organization grows, communicating starts to call for judgment, coordination, and direction. We understand the business, set priorities, and work alongside the team so every action has a reason behind it.">A medida que una organización crece, comunicar empieza a pedir criterio, coordinación y dirección. Entendemos el negocio, ordenamos prioridades y trabajamos junto al equipo para que cada acción tenga un porqué.</p>
+   <p class="hero-sub fade f3" data-en="As an organization grows, communicating starts to call for judgment, coordination, and direction.">A medida que una organización crece, comunicar empieza a pedir criterio, coordinación y dirección.</p>
    <div class="hero-cta fade f4">
     <a class="btn btn-cream" href="#form" data-en="Let's talk">Hablemos</a>
     <a class="btn-link" href="#como-trabajamos" data-en="How we work →">Cómo trabajamos →</a>
@@ -627,6 +629,7 @@ html.lenis,html.lenis body{height:auto}
    <div class="sit"><span class="sit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9.5h16M8.5 3v4M15.5 3v4"/></svg></span><span class="sit-t" data-en="An event is being organized.">Se está organizando un evento.</span></div>
    <div class="sit"><span class="sit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="1.6"/><path d="M8.5 20.5h7M12 16.5v4"/></svg></span><span class="sit-t" data-en="The website needs an update.">La web necesita una actualización.</span></div>
    <div class="sit"><span class="sit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.6 19.6c0-3 2.4-4.9 5.4-4.9s5.4 1.9 5.4 4.9"/><path d="M16 6.3a2.6 2.6 0 0 1 0 5.1"/><path d="M17.3 15c2.2.3 3.7 1.9 3.7 4.6"/></svg></span><span class="sit-t" data-en="The team has ideas and leaders want to communicate more.">El equipo tiene ideas y los líderes quieren comunicar más.</span></div>
+   <div class="sit"><span class="sit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1Z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></span><span class="sit-t" data-en="There is something new to launch or demand to generate.">Hay que lanzar algo nuevo o generar demanda.</span></div>
   </div>
   <p class="crece-close" data-en="That is the moment when communication needs direction.">Ese es el momento en que la comunicación necesita dirección.</p>
  </div>
@@ -639,7 +642,7 @@ html.lenis,html.lenis body{height:auto}
    <div class="qa-top">
     <span class="eyebrow" data-en="What we bring">Qué aportamos</span>
     <h2 class="s-title" data-en="What tándem brings">Qué aporta tándem</h2>
-    <p class="do-intro" data-en="We get into the business to understand before proposing. Then we sort things out: what comes first, what can wait, who does what. We connect the team with the vendors and translate business goals into communication decisions. We stay close to the execution, measure, review, and adjust with the team.">Nos metemos en el negocio para entender antes de proponer. Después ordenamos: qué va primero, qué puede esperar, quién hace qué. Conectamos al equipo con los proveedores y llevamos los objetivos del negocio a decisiones de comunicación. Acompañamos la ejecución de cerca, medimos, revisamos y ajustamos con el equipo.</p>
+    <p class="do-intro" data-en="We get into the business to understand before proposing. We connect the team with the vendors and translate business goals into communication decisions. We stay close to the execution: we measure, review, and adjust with the team.">Nos metemos en el negocio para entender antes de proponer. Conectamos al equipo con los proveedores y llevamos los objetivos del negocio a decisiones de comunicación. Acompañamos la ejecución de cerca: medimos, revisamos y ajustamos con el equipo.</p>
     <div class="badges">
      <span class="badge" data-en="AI First methodology"><span class="badge-dot"></span>Metodología AI First</span>
      <span class="badge" data-en="Brand-Led Growth"><span class="badge-dot"></span>Brand-Led Growth</span>
@@ -662,20 +665,6 @@ html.lenis,html.lenis body{height:auto}
  </div>
 </section>
 
-<section class="section light" id="en-que-trabajamos">
- <div class="shape-divider shape-top" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path class="shape-fill" d="M0,0 H1200 V30 C800,56 400,56 0,30 Z"/></svg></div>
- <div class="wrap">
-  <h2 class="s-title" data-en="What we work on">En qué trabajamos</h2>
-  <p class="do-intro" data-en="Every proposal starts from what the organization needs at that moment.">Cada propuesta parte de lo que la organización necesita en ese momento.</p>
-  <div class="work-grid">
-   <div class="card from-left"><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.4 8.6 13.3 13.3 8.6 15.4 10.7 10.7 15.4 8.6Z"/></svg></span><h3 data-en="When there are many initiatives at once and it is hard to decide what comes first">Cuando hay muchas iniciativas al mismo tiempo y cuesta decidir qué va primero</h3><p data-en="Strategy and communication: priorities, messages, channels, and a plan the team can follow.">Estrategia y comunicación: prioridades, mensajes, canales y un plan que el equipo pueda seguir.</p></div>
-   <div class="card from-left"><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1Z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></span><h3 data-en="When you need to generate demand or launch something new">Cuando hay que generar demanda o lanzar algo nuevo</h3><p data-en="Marketing and campaigns: content, ad spend, channels, CRM, and measurement, connected to sales.">Marketing y campañas: contenidos, pauta, canales, CRM y medición, conectados con ventas.</p></div>
-   <div class="card from-left"><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M12 15.5v3M8.5 18.5h7"/><path d="M7.5 11 10.5 8l2.5 2.5L16.5 7"/></svg></span><h3 data-en="When a gathering can open important conversations">Cuando un encuentro puede abrir conversaciones importantes</h3><p data-en="Events: why to hold it, who needs to be there, what conversation we want to spark, and what happens afterward.">Eventos: para qué hacerlo, quiénes tienen que estar, qué conversación queremos generar y qué pasa después.</p></div>
-   <div class="card from-left"><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9h17M6.4 7h.01M8.4 7h.01"/></svg></span><h3 data-en="When the website or the tools no longer keep up">Cuando la web o las herramientas ya no acompañan</h3><p data-en="Web and tools: we figure out what is needed and coordinate whoever builds it.">Web y herramientas: entendemos qué hace falta y coordinamos a quien lo construye.</p></div>
-  </div>
- </div>
- <div class="shape-divider shape-bottom" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path class="shape-fill" d="M0,0 H1200 V30 C800,56 400,56 0,30 Z"/></svg></div>
-</section>
 
 <section class="section do" id="como-trabajamos">
  <div class="wrap">
