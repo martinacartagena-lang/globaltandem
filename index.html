@@ -504,6 +504,22 @@ html.lenis,html.lenis body{height:auto}
 .way{counter-increment:way;position:relative;overflow:hidden}
 .way::after{content:counter(way,decimal-leading-zero);position:absolute;top:14px;right:22px;font-family:var(--display);font-style:italic;font-size:2.3rem;line-height:1;color:var(--hi);opacity:.28;pointer-events:none}
 .way h3{max-width:84%}
+
+/* Casos: carrusel horizontal */
+.cases-wrap{position:relative}
+.cases{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:rgba(124,143,203,.45) rgba(255,255,255,.06)}
+.case{flex:0 0 min(85%,360px);scroll-snap-align:start}
+.cases::-webkit-scrollbar{height:7px}
+.cases::-webkit-scrollbar-thumb{background:rgba(124,143,203,.45);border-radius:4px}
+.cases::-webkit-scrollbar-track{background:rgba(255,255,255,.06);border-radius:4px}
+.cases-arrow{position:absolute;top:42%;z-index:4;width:46px;height:46px;border-radius:50%;border:1px solid rgba(124,143,203,.45);background:rgba(18,29,52,.9);color:var(--hi);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s ease,border-color .2s ease}
+.cases-arrow svg{width:22px;height:22px}
+.cases-arrow:hover{background:rgba(124,143,203,.22);border-color:var(--hi)}
+.cases-prev{left:-14px}
+.cases-next{right:-14px}
+@media (max-width:860px){.cases-arrow{display:none}}
+/* Qué aporta: caption bajo el círculo */
+.qa-caption{text-align:center;font-family:var(--display);font-style:italic;font-size:clamp(1.15rem,1.8vw,1.5rem);color:var(--sand);margin-top:12px}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -615,7 +631,6 @@ html.lenis,html.lenis body{height:auto}
     </div>
    </div>
    <div class="qa-side">
-    <h3 class="qa-sub" data-en="The questions we help answer">Las preguntas que ayudamos a responder</h3>
     <div class="qa-orbit">
      <div class="qa-ring" aria-hidden="true"></div>
      <div class="qa-hub"><span>¿Qué?</span></div>
@@ -626,6 +641,7 @@ html.lenis,html.lenis body{height:auto}
      <div class="qa-node" style="--a:240deg" data-en="Which action truly serves the goal.">Qué acción responde de verdad al objetivo.</div>
      <div class="qa-node" style="--a:300deg" data-en="What is worth simplifying and what deserves more investment.">Qué conviene simplificar y qué merece más inversión.</div>
     </div>
+    <p class="qa-caption" data-en="The questions we help answer">Las preguntas que ayudamos a responder</p>
    </div>
   </div>
  </div>
@@ -679,7 +695,9 @@ html.lenis,html.lenis body{height:auto}
  <div class="wrap">
   <h2 class="s-title" data-en="Cases">Casos</h2>
   <p class="do-intro" data-en="Some of the organizations we work with and what we did together.">Algunas organizaciones con las que trabajamos y lo que hicimos juntos.</p>
-  <div class="cases">
+  <div class="cases-wrap">
+   <button class="cases-arrow cases-prev" type="button" aria-label="Casos anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+   <div class="cases" data-lenis-prevent>
    <article class="case">
     <div class="case-logo"><img src="assets/clientes/anvac-logo.webp" alt="ANVAC" loading="lazy"></div>
     <h3 class="case-title" data-en="Ongoing direction and presence at events">Dirección continua y presencia en eventos</h3>
@@ -707,6 +725,8 @@ html.lenis,html.lenis body{height:auto}
      <img src="assets/casos/banco-comercio-charla.webp" alt="Charla de marketing digital para clientes pyme en el Banco de Comercio" data-en-alt="Digital marketing talk for SME clients at Banco de Comercio" loading="lazy">
     </div>
    </article>
+  </div>
+   <button class="cases-arrow cases-next" type="button" aria-label="Casos siguientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
  </div>
 </section>
@@ -1034,5 +1054,18 @@ tándem · globaltandemstudio.com">
 })();
 </script>
 
+<script>
+(function(){
+ var w=document.querySelector('.cases'); if(!w) return;
+ function step(){ var c=w.querySelector('.case'); return c?c.offsetWidth+24:360; }
+ var p=document.querySelector('.cases-prev'), n=document.querySelector('.cases-next');
+ if(p)p.addEventListener('click',function(){ w.scrollBy({left:-step(),behavior:'smooth'}); });
+ if(n)n.addEventListener('click',function(){ w.scrollBy({left:step(),behavior:'smooth'}); });
+ var down=false,sx=0,sl=0;
+ w.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse')return; down=true;sx=e.clientX;sl=w.scrollLeft;w.style.cursor='grabbing'; });
+ window.addEventListener('pointermove',function(e){ if(!down)return; w.scrollLeft=sl-(e.clientX-sx); });
+ window.addEventListener('pointerup',function(){ if(down){down=false;w.style.cursor='';} });
+})();
+</script>
 </body>
 </html>
