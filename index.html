@@ -486,6 +486,24 @@ h1.hero-title{font-size:clamp(2.3rem,4.6vw,3.7rem);line-height:1.08;letter-spaci
 .section{padding:clamp(82px,10vw,140px) 0}
 .btn{padding:16px 32px}
 .hero-sub{font-size:clamp(1.08rem,1.5vw,1.3rem)}
+
+/* ===== Lenis smooth scroll ===== */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+.lenis.lenis-smooth iframe{pointer-events:none}
+
+/* ===== Hero cinematográfico (entrada más marcada) ===== */
+@keyframes fade{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero-title.fade{animation-duration:1.05s}
+.hero-sub.fade{animation-duration:1s}
+
+/* ===== Numeración editorial en "Cómo trabajamos" ===== */
+.ways-grid{counter-reset:way}
+.way{counter-increment:way;position:relative;overflow:hidden}
+.way::after{content:counter(way,decimal-leading-zero);position:absolute;top:14px;right:22px;font-family:var(--display);font-style:italic;font-size:2.3rem;line-height:1;color:var(--hi);opacity:.28;pointer-events:none}
+.way h3{max-width:84%}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -995,6 +1013,24 @@ tándem · globaltandemstudio.com">
  function set(){ blocks.forEach(function(b){ if(mq.matches) b.removeAttribute('open'); else b.setAttribute('open',''); }); }
  set();
  if(mq.addEventListener) mq.addEventListener('change', set);
+})();
+</script>
+
+<script src="assets/vendor/lenis.min.js"></script>
+<script>
+(function(){
+ if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ if(typeof Lenis === 'undefined') return;
+ var lenis = new Lenis({ lerp:0.1, smoothWheel:true });
+ function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
+ requestAnimationFrame(raf);
+ document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if(!a) return;
+  var id = a.getAttribute('href'); if(!id || id.length < 2) return;
+  var el = document.querySelector(id); if(!el) return;
+  e.preventDefault(); lenis.scrollTo(el, { offset:-70 });
+ });
 })();
 </script>
 
